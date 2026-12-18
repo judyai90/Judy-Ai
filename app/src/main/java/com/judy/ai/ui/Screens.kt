@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -197,16 +198,16 @@ private fun Warn(text: String) {
 
 @Composable
 fun HistoryScreen(app: JudyApp) {
-    val items by app.history.items.collectAsState()
+    val msgs by app.history.items.collectAsState()
     val fmt = remember { SimpleDateFormat("HH:mm  yyyy/MM/dd", Locale.US) }
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("تاریخچه مکالمه", fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             IconButton({ app.history.clear() }) { Icon(Icons.Filled.Delete, "پاک کردن") }
         }
-        if (items.isEmpty()) Text("هنوز چیزی نگفتیم.", Modifier.padding(top = 24.dp))
+        if (msgs.isEmpty()) Text("هنوز چیزی نگفتیم.", Modifier.padding(top = 24.dp))
         LazyColumn(reverseLayout = true, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(items.reversed()) { m ->
+            items(msgs.reversed()) { m ->
                 val mine = m.role == "user"
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = if (mine) Alignment.Start else Alignment.End) {
                     Box(
